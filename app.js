@@ -237,14 +237,20 @@
 
   function renderCompareForm(ownResult) {
     currentResult=ownResult||currentResult;
+    const hasOwn=!!currentResult;
     compareView.innerHTML=`
-      <div class="view-heading"><div><div class="eyebrow">THE BOARDROOM FACE-OFF</div><h1>Compare philosophies.</h1><p>Bring a friend's result link and see where your ideas collide.</p></div><button class="back-link" id="compare-back">← Back</button></div>
-      <div class="panel compare-form"><div><label class="field-label" for="friend-link">Friend's result share link or exported JSON</label><textarea class="share-input" id="friend-link" rows="4" placeholder="Paste their Corporate Compass link or JSON result here"></textarea></div><p>Result IDs alone cannot load a result. Ask your friend to use the Copy share link button or send their JSON export.</p><div id="compare-error" aria-live="polite"></div><div><button class="button button-primary" id="run-compare">Compare results →</button></div></div>`;
+      <div class="view-heading"><div><div class="eyebrow">THE BOARDROOM FACE-OFF</div><h1>Compare philosophies.</h1><p>Bring two results together and see where the ideas collide.</p></div><button class="back-link" id="compare-back">← Back</button></div>
+      <div class="panel compare-form">
+        ${hasOwn ? `<div><label class="field-label" for="friend-link">Friend's result share link or exported JSON</label><textarea class="share-input" id="friend-link" rows="4" placeholder="Paste their Corporate Compass link or JSON result here"></textarea></div>` : `<div><label class="field-label" for="first-link">First result share link or exported JSON</label><textarea class="share-input" id="first-link" rows="3" placeholder="Paste the first result"></textarea></div><div><label class="field-label" for="second-link">Second result share link or exported JSON</label><textarea class="share-input" id="second-link" rows="3" placeholder="Paste the second result"></textarea></div>`}
+        <p>Result IDs alone cannot load a result. Use the full share link or exported JSON for each assessment.</p>
+        <div id="compare-error" aria-live="polite"></div><div><button class="button button-primary" id="run-compare">Compare results →</button></div>
+      </div>`;
     $("#compare-back").addEventListener("click",()=>currentResult?showResult(currentResult):setView("home"));
     $("#run-compare").addEventListener("click",()=>{
       try {
-        const other=extractSharedResult($("#friend-link").value);
-        showComparison(currentResult,other,true);
+        const first=hasOwn?currentResult:extractSharedResult($("#first-link").value);
+        const second=extractSharedResult(hasOwn?$("#friend-link").value:$("#second-link").value);
+        showComparison(first,second,true);
       } catch(error) {$("#compare-error").innerHTML=`<div class="error-message">${escapeHtml(error.message)}</div>`;}
     });
     setView("compare");
