@@ -141,34 +141,118 @@
   }
 
   function renderQuiz() {
-    const sections = QUESTIONS.map((section,sectionIndex) => `
-      <section class="question-group">
-        <header class="group-heading"><h2>${sectionIndex+1}. ${escapeHtml(section.group)}</h2><p>${escapeHtml(section.description)}</p></header>
-        ${section.items.map((item,itemIndex) => {
-          const index = QUESTIONS.slice(0,sectionIndex).reduce((sum,s)=>sum+s.items.length,0)+itemIndex;
-          return `<div class="question">
-            <div class="question-top"><div><div class="question-number">STATEMENT ${String(index+1).padStart(2,"0")} / ${flatQuestions.length}</div><p class="question-text">${escapeHtml(item[0])}</p></div><output class="answer-value" for="q${index}" id="value${index}">0</output></div>
-            <input class="range" type="range" min="-100" max="100" step="1" value="0" id="q${index}" data-answer="${index}" aria-label="${escapeHtml(item[0])}">
-            <div class="range-labels"><span>Strongly disagree</span><span>Neutral</span><span>Strongly agree</span></div>
-          </div>`;
-        }).join("")}
-      </section>`).join("");
+    const answers = Array(flatQuestions.length).fill(null);
+    const scale = [
+      {value:-100,label:"Strongly disagree"},
+      {value:-50,label:"Disagree"},
+      {value:0,label:"Neutral"},
+      {value:50,label:"Agree"},
+      {value:100,label:"Strongly agree"}
+    ];
+    let current = 0;
+    let companyName = "";
 
-    quizView.innerHTML = `
-      <div class="view-heading"><div><div class="eyebrow">THE ASSESSMENT · 30 STATEMENTS</div><h1>Build your philosophy.</h1><p>Move each slider toward how strongly you agree or disagree.</p></div><button class="back-link" id="quiz-back">← Back</button></div>
-      <div class="name-field"><label for="company-name">Name your ideal company <span style="font-weight:400;color:#68717d">(optional)</span></label><input id="company-name" maxlength="80" placeholder="e.g. Example Corporation"></div>
-      ${sections}
-      <div class="quiz-actions"><span class="quiz-progress">Every slider starts at neutral. Answer all 30 statements.</span><button class="button button-primary" id="finish-quiz">Calculate my result →</button></div>`;
-    quizView.querySelectorAll("[data-answer]").forEach(input => input.addEventListener("input",() => {
-      $("#value"+input.dataset.answer).textContent = Number(input.value)>0 ? "+"+input.value : input.value;
-    }));
-    $("#quiz-back").addEventListener("click",()=>setView("home"));
-    $("#finish-quiz").addEventListener("click",() => {
-      const answers = Array.from(quizView.querySelectorAll("[data-answer]"),input=>Number(input.value));
-      const name = $("#company-name").value.trim() || "My ideal company";
-      currentResult = normalizeResult({version:1,id:makeId(),name,answers});
-      showResult(currentResult,true);
-    });
+    function renderQuestion() {
+      const question = flatQuestions[current];
+      const selected = answers[current];
+      const progress = ((current + 1) / flatQuestions.length) * 100;
+      const last = current === flatQuestions.length - 1;
+
+      quizView.innerHTML = `
+        <div class="quiz-shell">
+          <div class="quiz-topline">
+            <a href="#" class="quiz-exit" id="quiz-exit">← Exit assessment</a>
+            <span class="quiz-count">STATEMENT ${String(current + 1).padStart(2,"0")} / ${flatQuestions.length}</span>
+          </div>
+          <div class="quiz-progress-track" role="progressbar" aria-label="Assessment progress" aria-valuemin="0" aria-valuemax="30" aria-valuenow="${current + 1}">
+            <span style="width:${progress}%"></span>
+          </div>
+          <div class="quiz-card">
+            <div class="eyebrow">${escapeHtml(question.group)}</div>
+            <h1 class="quiz-statement">${escapeHtml(question.text)}</h1>
+            <p class="quiz-instruction">How strongly do you agree or disagree?</p>
+            <div class="answer-scale" role="group" aria-label="Choose your level of agreement">
+              ${scale.map(option => `
+                <button type="button" class="answer-option${selected === option.value ? " is-selected" : ""}" data-value="${option.value}" aria-pressed="${selected === option.value}">
+                  <span class="answer-dot" aria-hidden="true"></span>
+                  <span>${option.label}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="quiz-bottom">
+            <button type="button" class="button button-secondary" id="quiz-prev" ${current === 0 ? "disabled" : ""}>← Back</button>
+            <span class="quiz-key-hint">You can change earlier answers at any time.</span>
+            <button type="button" class="button button-primary" id="quiz-next" ${selected === null ? "disabled" : ""}>${last ? "Calculate result" : "Next statement"} →</button>
+          </div>
+          <details class="quiz-name">
+            <summary>Set a company name (optional)</summary>
+            <label for="company-name">Company name</label>
+            <input id="company-name" maxlength="80" value="${escapeHtml(companyName)}" placeholder="e.g. Example Corporation">
+          </details>
+        </div>`;
+
+      quizView.querySelectorAll("[data-value]").forEach(button => {
+        button.addEventListener("click", () => {
+          answers[current] = Number(button.dataset.value);
+          renderQuestion();
+          const active = quizView.querySelector(".answer-option.is-selected");
+          if (active) active.focus();
+        });
+      });
+
+      $("#company-name").addEventListener("input", event => {
+        companyName = event.target.value;
+      });
+      $("#quiz-exit").addEventListener("click", event => {
+        event.preventDefault();
+        document.removeEventListener("keydown", handleQuizKeys);
+        setView("home");
+      });
+      $("#quiz-prev").addEventListener("click", () => {
+        if (current > 0) { current--; renderQuestion(); }
+      });
+      $("#quiz-next").addEventListener("click", () => {
+        if (answers[current] === null) return;
+        if (!last) {
+          current++;
+          renderQuestion();
+          $("#quiz-next").focus();
+          return;
+        }
+        document.removeEventListener("keydown", handleQuizKeys);
+        currentResult = normalizeResult({
+          version:1,
+          id:makeId(),
+          name:companyName.trim() || "My ideal company",
+          answers:answers.map(Number)
+        });
+        showResult(currentResult,true);
+      });
+    }
+
+    function handleQuizKeys(event) {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target;
+      if (target && (target.matches("input,textarea,select") || target.isContentEditable)) return;
+      if (/^[1-5]$/.test(event.key)) {
+        const option = scale[Number(event.key) - 1];
+        answers[current] = option.value;
+        renderQuestion();
+        const active = quizView.querySelector(".answer-option.is-selected");
+        if (active) active.focus();
+      } else if (event.key === "ArrowLeft" && current > 0) {
+        current--;
+        renderQuestion();
+      } else if (event.key === "ArrowRight" && answers[current] !== null && current < flatQuestions.length - 1) {
+        current++;
+        renderQuestion();
+      }
+    }
+
+    document.addEventListener("keydown", handleQuizKeys);
+    renderQuestion();
+    setView("quiz");
   }
 
   function resultCard(result,index=0) {
