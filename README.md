@@ -7,9 +7,20 @@ A static, client-side quiz that plots a business philosophy on two axes:
 
 Answer 30 statements, get a quadrant and coordinates, then share or compare results with friends.
 
-## Run locally
+## Built with Jekyll
 
-Open `index.html` in a browser. No build step, package manager, server, or API key is required.
+The site uses GitHub Pages' built-in Jekyll build. There is no JavaScript framework, backend, database, or external runtime dependency.
+
+### Run locally
+
+Install Ruby and Jekyll, then run:
+
+```sh
+gem install bundler jekyll
+jekyll serve
+```
+
+Open the local URL printed by Jekyll, usually `http://127.0.0.1:4000/TheCorporateCompass/`.
 
 ## Publish with GitHub Pages
 
@@ -17,7 +28,9 @@ Open `index.html` in a browser. No build step, package manager, server, or API k
 2. Select **Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select `main` and `/ (root)`, then save.
-5. GitHub Pages will publish the site at the repository's Pages URL.
+5. GitHub Pages will build the site with Jekyll and publish it at the repository's Pages URL.
+
+The repository's `_config.yml` sets the GitHub Pages `baseurl`. If you use a custom domain or a different project path, update `url` and `baseurl` accordingly.
 
 ## Results and share links
 
@@ -29,7 +42,9 @@ Comparison links contain both complete results, so a comparison can be reconstru
 
 ## Files
 
-- `index.html` - page structure
+- `_config.yml` - Jekyll site configuration
+- `_layouts/default.html` - shared page layout
+- `index.html` - homepage content and Jekyll front matter
 - `styles.css` - responsive styling
 - `app.js` - questionnaire, scoring, encoding, results, and comparisons
 
