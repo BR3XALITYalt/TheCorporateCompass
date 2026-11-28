@@ -50,6 +50,7 @@
   const $ = selector => document.querySelector(selector);
   const app = $("#app");
   const home = $("#home-view");
+  const about = $(".about-section");
   const quizView = $("#quiz-view");
   const resultView = $("#result-view");
   const compareView = $("#compare-view");
@@ -131,6 +132,7 @@
 
   function setView(view) {
     home.hidden = view !== "home";
+    about.hidden = view !== "home";
     quizView.hidden = view !== "quiz";
     resultView.hidden = view !== "result";
     compareView.hidden = view !== "compare";
