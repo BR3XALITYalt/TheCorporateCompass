@@ -42,6 +42,8 @@ Comparison links contain both complete results, so a comparison can be reconstru
 
 ## Files
 
+- `AGENTS.md` - project instructions and anti-slop quality checks
+- `DESIGN.md` - visual direction for the site
 - `_config.yml` - Jekyll site configuration
 - `_layouts/default.html` - shared page layout
 - `index.html` - homepage content and Jekyll front matter
