@@ -206,7 +206,7 @@
       });
       $("#quiz-exit").addEventListener("click", event => {
         event.preventDefault();
-        document.removeEventListener("keydown", handleQuizKeys);
+        quizView.removeEventListener("keydown", handleQuizKeys);
         setView("home");
       });
       $("#quiz-prev").addEventListener("click", () => {
@@ -250,7 +250,7 @@
       }
     }
 
-    document.addEventListener("keydown", handleQuizKeys);
+    quizView.addEventListener("keydown", handleQuizKeys);
     renderQuestion();
     setView("quiz");
   }
