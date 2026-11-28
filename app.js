@@ -142,13 +142,7 @@
 
   function renderQuiz() {
     const answers = Array(flatQuestions.length).fill(null);
-    const scale = [
-      {value:-100,label:"Strongly disagree"},
-      {value:-50,label:"Disagree"},
-      {value:0,label:"Neutral"},
-      {value:50,label:"Agree"},
-      {value:100,label:"Strongly agree"}
-    ];
+    // Each statement uses a continuous -100 to +100 response.
     let current = 0;
     let companyName = "";
 
@@ -170,14 +164,11 @@
           <div class="quiz-card">
             <div class="eyebrow">${escapeHtml(question.group)}</div>
             <h1 class="quiz-statement">${escapeHtml(question.text)}</h1>
-            <p class="quiz-instruction">How strongly do you agree or disagree?</p>
-            <div class="answer-scale" role="group" aria-label="Choose your level of agreement">
-              ${scale.map(option => `
-                <button type="button" class="answer-option${selected === option.value ? " is-selected" : ""}" data-value="${option.value}" aria-pressed="${selected === option.value}">
-                  <span class="answer-dot" aria-hidden="true"></span>
-                  <span>${option.label}</span>
-                </button>
-              `).join("")}
+            <p class="quiz-instruction">Move the slider to set your position on this statement.</p>
+            <div class="answer-slider-wrap">
+              <div class="answer-slider-value" aria-live="polite"><output id="answer-value">${selected === null ? "Not set" : (selected > 0 ? "+" : "") + selected}</output></div>
+              <input id="answer-slider" class="answer-slider" type="range" min="-100" max="100" step="1" value="${selected === null ? 0 : selected}" aria-label="Agreement level from strongly disagree to strongly agree">
+              <div class="range-labels"><span>Strongly disagree</span><span>Neutral</span><span>Strongly agree</span></div>
             </div>
           </div>
           <div class="quiz-bottom">
@@ -192,13 +183,12 @@
           </details>
         </div>`;
 
-      quizView.querySelectorAll("[data-value]").forEach(button => {
-        button.addEventListener("click", () => {
-          answers[current] = Number(button.dataset.value);
-          renderQuestion();
-          const active = quizView.querySelector(".answer-option.is-selected");
-          if (active) active.focus();
-        });
+      const slider = $("#answer-slider");
+      slider.addEventListener("input", () => {
+        answers[current] = Number(slider.value);
+        const value = answers[current];
+        $("#answer-value").textContent = (value > 0 ? "+" : "") + value;
+        $("#quiz-next").disabled = false;
       });
 
       $("#company-name").addEventListener("input", event => {
@@ -235,13 +225,7 @@
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       const target = event.target;
       if (target && (target.matches("input,textarea,select") || target.isContentEditable)) return;
-      if (/^[1-5]$/.test(event.key)) {
-        const option = scale[Number(event.key) - 1];
-        answers[current] = option.value;
-        renderQuestion();
-        const active = quizView.querySelector(".answer-option.is-selected");
-        if (active) active.focus();
-      } else if (event.key === "ArrowLeft" && current > 0) {
+      if (event.key === "ArrowLeft" && current > 0) {
         current--;
         renderQuestion();
       } else if (event.key === "ArrowRight" && answers[current] !== null && current < flatQuestions.length - 1) {
