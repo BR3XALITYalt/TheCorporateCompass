@@ -165,3 +165,159 @@ h1 span{color:var(--blue)}
   .answer-slider-wrap .range-labels{font-size:10px}
   .answer-slider-value{font-size:25px}
 }
+
+
+/* Project direction: editorial instrument, not a generic SaaS landing page. */
+:root{
+  --ink:#17212b;
+  --muted:#586574;
+  --line:#cbd1d5;
+  --soft:#eeece5;
+  --blue:#174f83;
+  --blue-dark:#103a61;
+  --green:#52745f;
+  --orange:#a65c3b;
+  --red:#984b43;
+  --max:1160px;
+}
+body{background:#f7f6f1;color:var(--ink)}
+.site-header{height:66px;background:#f7f6f1;border-bottom:1px solid var(--line)}
+.wordmark{letter-spacing:.09em}
+.wordmark-mark{border-radius:2px;border-color:var(--blue);color:var(--blue)}
+.site-header nav a,.text-link{color:#465564}
+.site-header nav a:hover,.text-link:hover{color:var(--blue)}
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(360px,.92fr);
+  align-items:center;
+  gap:clamp(28px,5vw,76px);
+  padding-top:78px;
+  padding-bottom:66px;
+}
+.hero-intro{max-width:600px}
+.hero .eyebrow{color:#586574}
+.hero h1{
+  max-width:650px;
+  margin:26px 0 22px;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(44px,6vw,70px);
+  font-weight:500;
+  line-height:.99;
+  letter-spacing:-.055em;
+}
+.hero h1 span{color:var(--blue);font-style:italic}
+.hero-copy{max-width:490px;color:#465564;font-size:16px;line-height:1.7}
+.hero-actions{gap:24px;margin-top:30px}
+.button{border-radius:2px;transition:background-color .12s,border-color .12s}
+.button-primary{background:var(--blue)}
+.button-primary:hover{background:var(--blue-dark)}
+.button-secondary{background:transparent;border-color:#aeb8c0}
+.hero-footnote{
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:38px;
+  color:#687582;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+}
+.hero-visual{min-width:0;padding-top:18px}
+.compass-caption{display:flex;justify-content:space-between;gap:12px;padding:0 0 11px;border-bottom:1px solid var(--line);color:#536171;font-size:10px;font-weight:750;letter-spacing:.12em}
+.compass-preview{
+  width:100%;
+  height:auto;
+  aspect-ratio:1.32;
+  margin:22px auto 0;
+  padding:29px 39px 31px 54px;
+}
+.preview-grid{background:#f7f6f1;border-color:#aeb8c0}
+.preview-quadrant{padding:clamp(10px,1.6vw,22px)}
+.preview-quadrant strong{font-family:Georgia,"Times New Roman",serif;font-size:clamp(13px,1.5vw,18px);font-weight:500}
+.preview-quadrant small{max-width:120px;font-size:10px;line-height:1.4;color:#586574}
+.preview-q1{background:#f0eae3}
+.preview-q2{background:#e9efe9}
+.preview-q3{background:#f1e8e4}
+.preview-q4{background:#e9edf1}
+.preview-axis-x,.preview-axis-y{background:#84919b}
+.preview-center{background:var(--blue);width:11px;height:11px}
+.preview-label{font-size:9px;letter-spacing:.12em}
+.figure-note{margin:12px 0 0;color:#64717c;font-size:11px;line-height:1.5}
+.about-section{
+  border-top:1px solid var(--line);
+  padding-top:58px;
+  padding-bottom:68px;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:32px clamp(35px,7vw,100px);
+}
+.about-heading h2{
+  margin:17px 0 15px;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(34px,4vw,48px);
+  line-height:1.05;
+  letter-spacing:-.045em;
+  font-weight:500;
+}
+.about-lede{max-width:390px;color:#586574;font-size:14px;line-height:1.7}
+.axis-explain{gap:0}
+.axis-explain article{padding:18px 0;border-top:1px solid var(--line)}
+.axis-symbol{border-radius:2px;border-color:#aeb8c0;color:var(--blue)}
+.axis-explain h3{font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:500}
+.axis-explain p{max-width:460px;font-size:13px;line-height:1.65}
+.method-note{grid-column:1/-1;background:#eeece5;border-left:2px solid var(--orange);color:#4e5b66;line-height:1.65}
+.method-note strong{color:var(--ink)}
+.site-footer{background:#f0eee8;border-top:1px solid var(--line);color:#586574}
+.site-footer span:first-child{color:var(--ink)}
+.site-footer a{color:var(--blue)}
+.view{padding-top:42px}
+.view-heading h1,.quiz-statement{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.035em}
+.panel{border-radius:2px;border-color:var(--line);background:#fbfaf6}
+.score-card{border-radius:2px;background:#eeece5}
+.quiz-shell{max-width:820px}
+.quiz-card{
+  min-height:390px;
+  padding:58px 20px 35px;
+  background:#fbfaf6;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  margin-top:22px;
+}
+.quiz-statement{max-width:700px;font-size:clamp(31px,4.5vw,48px);line-height:1.12}
+.quiz-instruction{color:#586574}
+.answer-slider-value{color:var(--blue);font-family:Georgia,"Times New Roman",serif;font-size:32px;font-weight:500}
+.answer-slider{accent-color:var(--blue)}
+.quiz-progress-track{height:3px;border-radius:0;background:#e2e0d9}
+.quiz-progress-track span{background:var(--blue)}
+.quiz-count{letter-spacing:.13em}
+.quiz-bottom{border-color:var(--line)}
+.quiz-name{border-color:var(--line)}
+.quiz-name input{border-radius:2px;background:#fbfaf6}
+.result-name{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+.quadrant-name{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:500}
+.person-card{border-radius:2px;background:#fbfaf6}
+.dispute{background:#eeece5;border-left-color:var(--orange)}
+.error-message{border-radius:2px}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-top:56px;padding-bottom:48px}
+  .hero-intro{max-width:660px}
+  .hero h1{font-size:clamp(43px,10vw,64px)}
+  .hero-visual{max-width:590px;width:100%;margin:0 auto}
+  .compass-preview{max-width:590px}
+  .about-section{grid-template-columns:1fr;gap:20px;padding-top:40px}
+  .method-note{grid-column:auto}
+}
+@media(max-width:520px){
+  .hero{padding-top:44px}
+  .compass-preview{padding:25px 30px 28px 43px;aspect-ratio:1.15}
+  .preview-quadrant{padding:9px 7px}
+  .preview-quadrant strong{font-size:12px}
+  .preview-quadrant small{font-size:9px}
+  .preview-label{font-size:7px}
+  .hero-footnote{font-size:9px;gap:7px}
+  .quiz-card{padding:42px 12px 28px;min-height:350px}
+  .quiz-bottom{grid-template-columns:auto 1fr auto}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
