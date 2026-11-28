@@ -321,3 +321,43 @@ body{background:#f7f6f1;color:var(--ink)}
   html{scroll-behavior:auto}
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* Plain text masthead. The compass graphic belongs in the assessment, not the logo. */
+.site-header{
+  height:64px;
+  padding:0 max(24px,calc((100vw - var(--max))/2));
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  background:#f7f6f1;
+  border-bottom:1px solid var(--line);
+}
+.wordmark{
+  display:inline-block;
+  color:var(--ink);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.14em;
+  line-height:1.2;
+  text-decoration:none;
+}
+.site-header nav{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.site-header nav a{
+  color:#465564;
+  font-size:12px;
+  text-decoration:none;
+}
+.site-header nav a:hover{color:var(--blue)}
+.nav-separator{color:#9aa1a6;font-size:13px}
+@media(max-width:700px){
+  .site-header{height:58px;padding:0 18px}
+  .wordmark{font-size:10px;letter-spacing:.1em}
+  .site-header nav{gap:8px}
+  .site-header nav a{font-size:11px}
+}
