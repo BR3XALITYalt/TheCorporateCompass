@@ -361,3 +361,100 @@ body{background:#f7f6f1;color:var(--ink)}
   .site-header nav{gap:8px}
   .site-header nav a{font-size:11px}
 }
+
+
+/* Dark theme: retain the editorial layout and use contrast, not glow effects. */
+:root{
+  color-scheme:dark;
+  --ink:#e7e8e5;
+  --muted:#a0aab4;
+  --line:#35414c;
+  --soft:#202832;
+  --blue:#83b8e8;
+  --blue-dark:#a3cef2;
+  --green:#83ad91;
+  --orange:#d18b68;
+  --red:#d17b76;
+}
+body{background:#11161b;color:var(--ink)}
+.site-header{background:#11161b;border-color:var(--line)}
+.wordmark{color:var(--ink)}
+.site-header nav a,.text-link{color:#b1bac3}
+.site-header nav a:hover,.text-link:hover{color:var(--blue)}
+.hero .eyebrow,.eyebrow{color:#a0aab4}
+.hero-copy,.about-lede,.axis-explain p,.figure-note{color:#b1bac3}
+.hero h1 span{color:var(--blue)}
+.hero-footnote{color:#929da8}
+.compass-caption{color:#aab5bf;border-color:var(--line)}
+.compass-preview .preview-grid{background:#171e25;border-color:#596774}
+.preview-q1{background:#302720}
+.preview-q2{background:#203027}
+.preview-q3{background:#332322}
+.preview-q4{background:#202b38}
+.preview-quadrant strong{color:#e7e8e5}
+.preview-quadrant small{color:#b1bac3}
+.preview-axis-x,.preview-axis-y{background:#71808d}
+.preview-center{border-color:#171e25}
+.preview-label{color:#aeb8c2}
+.about-section{border-color:var(--line)}
+.axis-explain article{border-color:var(--line)}
+.axis-symbol{border-color:#596774;color:var(--blue)}
+.method-note{background:#202832;border-left-color:var(--orange);color:#c0c8cf}
+.method-note strong{color:var(--ink)}
+.site-footer{background:#171e25;border-color:var(--line);color:#a0aab4}
+.site-footer span:first-child{color:var(--ink)}
+.site-footer a{color:var(--blue)}
+.button-primary{background:#285f91;color:#fff}
+.button-primary:hover{background:#3476ad}
+.button-secondary{background:#171e25;border-color:#53616d;color:var(--ink)}
+.button-secondary:hover{background:#242e38;border-color:#71808d}
+.button-danger{background:#2b1d1e;border-color:#714442;color:#f0aaa5}
+.back-link{color:#a0aab4}
+.name-field input,.share-input,.quiz-name input{
+  background:#171e25;
+  border-color:#53616d;
+  color:var(--ink);
+}
+.name-field input::placeholder,.share-input::placeholder,.quiz-name input::placeholder{color:#84909b}
+.name-field input:focus,.share-input:focus,.quiz-name input:focus{outline-color:#426b91;border-color:var(--blue)}
+.question-group{border-color:var(--line)}
+.group-heading{background:#202832;border-color:var(--line)}
+.question{border-color:#2b353f}
+.range-labels{color:#a0aab4}
+.panel,.quiz-card,.person-card{
+  background:#171e25;
+  border-color:var(--line);
+}
+.quiz-card{border-top-color:var(--line);border-bottom-color:var(--line)}
+.score-card{background:#202832}
+.quiz-progress-track{background:#303b46}
+.quiz-progress-track span{background:var(--blue)}
+.answer-slider-value{color:var(--blue)}
+.answer-slider{accent-color:var(--blue)}
+.quiz-name{border-color:var(--line);color:#a0aab4}
+.quiz-name label{color:var(--ink)}
+.quiz-key-hint,.quiz-count,.quiz-progress,.quiz-instruction{color:#a0aab4}
+.mini-track{background:#303b46}
+.dispute{background:#202832;border-left-color:var(--orange)}
+.empty-state{border-color:#53616d;color:#a0aab4}
+.error-message{background:#351f21;color:#f0aaa5}
+.answer-option{background:#171e25;border-color:#46535f;color:var(--ink)}
+.answer-option:hover{background:#202b36;border-color:#6c91b5}
+.answer-option.is-selected{background:#1e3448;border-color:var(--blue);color:#c5e1fa}
+.answer-dot{background:#11161b;border-color:#82909c}
+.answer-option.is-selected .answer-dot{border-color:var(--blue)}
+.answer-option:focus-visible,.button:focus-visible{outline-color:#83b8e8}
+.quiz-exit{color:#a0aab4}
+.quiz-exit:hover{color:var(--blue)}
+.nav-separator{color:#74818d}
+.compass-chart rect:nth-of-type(1){fill:#171e25;stroke:#53616d}
+.compass-chart rect:nth-of-type(2){fill:#203027}
+.compass-chart rect:nth-of-type(3){fill:#302720}
+.compass-chart rect:nth-of-type(4){fill:#332322}
+.compass-chart rect:nth-of-type(5){fill:#202b38}
+.compass-chart path{stroke:#71808d}
+.compass-chart text{fill:#c0c8cf}
+.compass-chart circle{stroke:#171e25}
+@media(prefers-color-scheme:light){
+  /* The site intentionally stays dark rather than following the device theme. */
+}
