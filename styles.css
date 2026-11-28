@@ -151,3 +151,17 @@ h1 span{color:var(--blue)}
   .quiz-key-hint{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.quiz-progress-track span,.answer-option{transition:none}}
+
+
+/* Continuous response slider */
+.answer-slider-wrap{width:min(100%,560px);padding:0 5px}
+.answer-slider-value{min-height:43px;margin-bottom:17px;color:var(--blue);font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.answer-slider{display:block;width:100%;height:28px;margin:0;accent-color:var(--blue);cursor:pointer}
+.answer-slider:focus-visible{outline:3px solid #a9ccf5;outline-offset:5px;border-radius:4px}
+.answer-slider-wrap .range-labels{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;margin-top:12px;font-size:11px}
+.answer-slider-wrap .range-labels span:nth-child(2){text-align:center}
+.answer-slider-wrap .range-labels span:last-child{text-align:right}
+@media(max-width:600px){
+  .answer-slider-wrap .range-labels{font-size:10px}
+  .answer-slider-value{font-size:25px}
+}
